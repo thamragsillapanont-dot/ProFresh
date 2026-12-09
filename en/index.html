@@ -257,7 +257,7 @@ const PRODUCTS = [
     LEAD: "A multi-timeframe chart-reading framework: see the market\u2019s structure, read it in the right order, and know when to wait.",   // EDIT to match the real contents
     PRICE: "$9",                                              // must match Payhip
     PAYHIP_URL: "https://payhip.com/b/tSHvR",                 // your Payhip product link
-    SAMPLE_URL: "",                                           // free sample link. Leave "" to hide the button
+    SAMPLE_URL: "MULTIVERSE_Free_Sample.pdf",                                           // free sample link. Leave "" to hide the button
     IMAGE: "https://i.postimg.cc/XqRfNw23/MULTIVERSE-ebook-banner-EN-9USD-final-v2.png",
     COVERS: [                                                 // EDIT these bullets to match the English edition
       "Market structure: tell movement apart from direction",
@@ -307,7 +307,7 @@ const PRODUCTS = [
         <p class="lead">${esc(p.LEAD)}</p>
         <div class="price-row"><span class="price gold-text">${esc(p.PRICE)}</span><span class="price-note">one-time payment &middot; instant download</span></div>
         <a class="btn btn-gold" ${i === 0 ? 'id="main-buy"' : ''} href="${esc(p.PAYHIP_URL)}" target="_blank" rel="noopener">Get the eBook</a>
-        ${p.SAMPLE_URL ? `<a class="btn btn-ghost" href="${esc(p.SAMPLE_URL)}" target="_blank" rel="noopener">Read a free sample</a>` : ''}
+        ${p.SAMPLE_URL ? `<a class="btn btn-ghost" href="${esc(p.SAMPLE_URL)}" target="_blank" rel="noopener" download>Get the free sample</a>` : ''}
         <p class="secure">Secure checkout by Payhip</p>
         <div class="gbox"><h3>What it covers</h3><ul class="check">${p.COVERS.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
         <div class="gbox"><h3>Who it&rsquo;s for</h3><p style="font-size:14px;color:#d8cfbc;font-weight:300">${esc(p.FOR)}</p></div>
