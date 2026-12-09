@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO FRESH — MULTIVERSE eBook</title>
+<meta name="description" content="MULTIVERSE eBook by PRO FRESH: a chart-reading and market-structure framework. Educational content only. Instant digital download.">
+<meta property="og:title" content="PRO FRESH — MULTIVERSE eBook">
+<meta property="og:description" content="Trading education without the hype. Instant digital download.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.postimg.cc/RF24fMbH/profresh-web-banner-EN-1200x600.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c9a862;--gold-light:#e9d8a8;--gold-dim:#8a7038;
+  --cream:#f2ead8;--muted:#9c9384;--line:rgba(201,168,98,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:#050403 radial-gradient(ellipse at 50% 0%,rgba(201,168,98,.14),transparent 55%);
+  background-repeat:no-repeat;color:var(--cream);min-height:100vh;line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:440px;margin:0 auto;padding:40px 18px 110px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.gold-text{background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{color:var(--gold)}
+.center{text-align:center}
+
+
+/* BANNER + POSTER */
+.banner{margin:-40px -18px 0;border-bottom:1px solid var(--line);background:#000}
+.banner img{display:block;width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.poster{display:block;width:100%;height:auto}
+.product{margin-bottom:26px}
+
+/* HERO */
+.mono{
+  width:78px;height:78px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(233,216,168,.6);background:linear-gradient(145deg,#1a140a,#0a0805);
+  box-shadow:0 0 0 5px rgba(201,168,98,.07),0 0 30px rgba(201,168,98,.18);
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;letter-spacing:.04em;
+}
+h1.brand{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;letter-spacing:.14em;line-height:1.1}
+.tagline{margin-top:10px;font-size:17px;color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.02em}
+.sub{margin:12px auto 0;max-width:340px;font-size:14px;color:#d8cfbc;font-weight:300}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5;margin:30px 0}
+
+/* BUTTONS */
+.btn{display:block;width:100%;text-align:center;font-weight:600;font-size:15px;padding:14px 22px;border-radius:9999px;
+  position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#8a7038 0%,#e9d8a8 45%,#c9a862 75%,#8a7038 100%);color:#120d04;
+  border:1px solid rgba(233,216,168,.6);box-shadow:0 2px 14px rgba(201,168,98,.25)}
+.btn-gold:hover{box-shadow:0 0 24px rgba(201,168,98,.45),0 4px 15px rgba(0,0,0,.5)}
+.btn-ghost{background:linear-gradient(135deg,#0d0a05,#1a140a 60%,#0d0a05);color:var(--gold-light);border:1px solid rgba(201,168,98,.55);margin-top:10px}
+.btn-ghost:hover{border-color:var(--gold-light);box-shadow:0 0 20px rgba(201,168,98,.22)}
+
+/* FEATURED CARD */
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold-light);letter-spacing:.03em;margin-bottom:14px}
+.card{border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1a140a,#0a0805);
+  border:1px solid rgba(233,216,168,.7);box-shadow:0 0 0 4px rgba(201,168,98,.07),0 0 28px rgba(201,168,98,.16),0 10px 30px rgba(0,0,0,.6)}
+.cover-wrap{padding:26px 20px 8px;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(201,168,98,.16),transparent 70%)}
+.cover{
+  width:176px;aspect-ratio:2/3;border-radius:6px 10px 10px 6px;position:relative;
+  background:linear-gradient(160deg,#17110a,#050403);border:1px solid rgba(233,216,168,.55);
+  box-shadow:-6px 8px 22px rgba(0,0,0,.65),0 0 24px rgba(201,168,98,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 12px;
+}
+.cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent);border-radius:6px 0 0 6px}
+.cover small{font-size:8px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.cover .t1{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;line-height:1;margin:10px 0 4px;letter-spacing:.06em}
+.cover .t2{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold-light);letter-spacing:.22em;font-weight:600}
+.cover .rule{width:36px;height:1px;background:var(--gold);margin:12px 0 10px;opacity:.7}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 10px 10px 6px}
+.card-body{padding:18px 20px 22px}
+.badge{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);
+  border:1px solid rgba(201,168,98,.55);background:rgba(201,168,98,.1);padding:3px 10px;border-radius:9999px;font-weight:600}
+.card h2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;line-height:1.1;margin:10px 0 4px}
+.card .lead{font-size:14px;color:#d8cfbc;font-weight:300}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:16px 0 14px}
+.price{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;line-height:1}
+.price-note{font-size:12px;color:var(--muted)}
+.secure{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
+
+/* LISTS */
+.gbox{background:rgba(0,0,0,.4);border:1px solid rgba(201,168,98,.22);border-radius:14px;padding:16px;margin-top:16px}
+.gbox h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.check{list-style:none}
+.check li{position:relative;padding:6px 0 6px 26px;font-size:14px;color:#d8cfbc;font-weight:300;border-bottom:1px solid rgba(201,168,98,.1)}
+.check li:last-child{border-bottom:none}
+.check li::before{content:'';position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+
+/* ABOUT */
+.about p{font-size:14.5px;color:#d8cfbc;font-weight:300;margin-bottom:12px}
+.about p b{color:var(--cream);font-weight:500}
+
+/* VIDEO (hidden until VIDEO_ID is set) */
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(201,168,98,.5);
+  box-shadow:0 0 0 4px rgba(201,168,98,.06),0 10px 30px rgba(0,0,0,.6);background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* FAQ */
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:10px;background:rgba(0,0,0,.35)}
+summary{cursor:pointer;list-style:none;font-size:14px;font-weight:500;padding:13px 0;color:var(--gold-light);display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--gold);font-size:18px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{font-size:13.5px;color:#d8cfbc;font-weight:300;padding:0 0 14px}
+
+/* SOCIAL */
+.socials{display:flex;justify-content:center;gap:20px}
+.social-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.social-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s ease;
+  background:linear-gradient(145deg,#1a140a,#0a0805);border:1px solid rgba(201,168,98,.55)}
+.social-btn:hover{transform:translateY(-3px) scale(1.08);border-color:var(--gold-light);box-shadow:0 0 16px rgba(201,168,98,.35)}
+.social-btn svg{width:21px;height:21px;fill:var(--gold)}
+.social-label{font-size:10.5px;color:var(--muted);letter-spacing:.05em;font-weight:500}
+
+/* DISCLAIMER */
+.disclaimer{font-size:11px;color:#7d7566;line-height:1.6;font-weight:300}
+.disclaimer b{color:#9c9384;font-weight:500}
+.foot{margin-top:18px;text-align:center;font-size:11px;color:#6b6457}
+
+/* STICKY BAR */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(5,4,3,0),rgba(5,4,3,.92) 35%);
+  transform:translateY(120%);transition:transform .35s ease}
+.sticky.show{transform:translateY(0)}
+.sticky .btn{max-width:412px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.6),0 2px 14px rgba(201,168,98,.3)}
+
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="center">
+    <div class="banner">
+      <img src="https://i.postimg.cc/RF24fMbH/profresh-web-banner-EN-1200x600.png" alt="PRO FRESH — trading education" width="1200" height="600">
+    </div>
+    <h1 class="sr-only">PRO FRESH</h1>
+    <p class="tagline" style="margin-top:22px">Trading education, without the hype.</p>
+    <p class="sub">Thai trading educator with 7 years in the markets. I teach how to read price and manage risk &mdash; no signals, no profit promises.</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ============ PRODUCTS (rendered from CONFIG below) ============ -->
+  <section id="products" aria-label="eBooks"></section>
+
+  <div class="divider"></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" aria-labelledby="about-title">
+    <h2 class="sec-title" id="about-title">About PRO FRESH</h2>
+    <p>I&rsquo;m <b>ProFresh</b>, a trading educator from Thailand. I&rsquo;ve spent <b>7 years</b> in the markets and teach in Thai under the <b>MULTIVERSE</b> system.</p>
+    <p>My focus is simple and honest: <b>process over promises</b>. Trading is risky and no method works every time &mdash; so I teach how to read the market, plan your risk, and stay disciplined.</p>
+  </section>
+
+  <!-- ============ VIDEO (set VIDEO_ID below to show) ============ -->
+  <section id="video-section" class="hidden" style="margin-top:26px" aria-labelledby="video-title">
+    <h2 class="sec-title" id="video-title">Watch first</h2>
+    <div class="video-frame"><iframe id="video-iframe" title="PRO FRESH video" loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ FAQ ============ -->
+  <section aria-labelledby="faq-title">
+    <h2 class="sec-title" id="faq-title">Questions</h2>
+    <details>
+      <summary>Will this make me profitable?</summary>
+      <p>No book can promise that. Results depend on you, your risk management and the market. These eBooks are for learning &mdash; not profit guarantees.</p>
+    </details>
+    <details>
+      <summary>Is this financial advice or a signal service?</summary>
+      <p>No. It&rsquo;s educational content only. It doesn&rsquo;t tell you what to buy or sell.</p>
+    </details>
+    <details>
+      <summary>What do I receive after paying?</summary>
+      <p>An instant digital download through Payhip, plus a receipt by email.</p>
+    </details>
+    <details>
+      <summary>Who is it written for?</summary>
+      <p>Beginner and intermediate traders who want a clearer way to read price and plan their trades.</p>
+    </details>
+    <details>
+      <summary>I have a problem with my order.</summary>
+      <p>Use the “Contact seller” option on the Payhip product page or in your receipt email, and include your order details.</p>
+    </details>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ SOCIALS ============ -->
+  <section aria-labelledby="follow-title" class="center">
+    <h2 class="sec-title" id="follow-title">Follow along</h2>
+    <div class="socials">
+      <a href="https://www.youtube.com/@ProFreshGOTOTHEMOON" target="_blank" rel="noopener" class="social-item" id="yt-link">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        <span class="social-label">YouTube</span>
+      </a>
+      <a href="https://www.instagram.com/profresh.trading/" target="_blank" rel="noopener" class="social-item">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></div>
+        <span class="social-label">Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@profresh.gotothemoon" target="_blank" rel="noopener" class="social-item">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg></div>
+        <span class="social-label">TikTok</span>
+      </a>
+      <a href="https://web.facebook.com/profresh.trading/" target="_blank" rel="noopener" class="social-item">
+        <div class="social-btn"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.990 4.388 10.954 10.125 11.854v-8.385H7.078v-3.470h3.047V9.430c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.830c-1.491 0-1.956.925-1.956 1.874v2.250h3.328l-.532 3.470h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+        <span class="social-label">Facebook</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ DISCLAIMER ============ -->
+  <footer>
+    <p class="disclaimer"><b>Risk disclaimer.</b> All content by PRO FRESH is for educational and informational purposes only and is not financial, investment or trading advice. Trading financial markets carries a high risk of loss and is not suitable for everyone. Past performance does not guarantee future results. No profit is promised or implied, and individual results vary. You are solely responsible for your own decisions.</p>
+    <p class="foot">&copy; <span id="year">2026</span> PRO FRESH. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- Sticky buy bar -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="btn btn-gold" id="sticky-btn" href="#" target="_blank" rel="noopener" tabindex="-1">Get the eBook</a>
+</div>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK — everything you need to change is here
+   ===================================================== */
+const CONFIG = {
+  VIDEO_ID: "",                       // optional: YouTube video ID. Leave "" to hide the video section
+  YOUTUBE_URL: ""                     // optional: English YouTube channel URL (overrides the default)
+};
+
+const PRODUCTS = [
+  {
+    SHOW: true,
+    TITLE: "MULTIVERSE",
+    BADGE: "eBook \u00b7 Digital download",
+    LEAD: "A multi-timeframe chart-reading framework: see the market\u2019s structure, read it in the right order, and know when to wait.",   // EDIT to match the real contents
+    PRICE: "$9",                                              // must match Payhip
+    PAYHIP_URL: "https://payhip.com/b/tSHvR",                 // your Payhip product link
+    SAMPLE_URL: "",                                           // free sample link. Leave "" to hide the button
+    IMAGE: "https://i.postimg.cc/XqRfNw23/MULTIVERSE-ebook-banner-EN-9USD-final-v2.png",
+    COVERS: [                                                 // EDIT these bullets to match the English edition
+      "Market structure: tell movement apart from direction",
+      "How each timeframe plays its own role, and the 2-timeframe rule",
+      "A 5-step chart scan, plus simple SL/TP and lot-size examples"
+    ],
+    FOR: "Beginner and intermediate traders who want a clearer way to read price."
+  },
+  {
+    SHOW: false,                                              // set to true when the English edition + Payhip link are ready
+    TITLE: "Beyond Logic Trading",
+    BADGE: "eBook \u00b7 Digital download",
+    LEAD: "The mental side of trading: why disciplined people still break their own rules \u2014 and how to build habits that hold up under pressure.",
+    PRICE: "$7.99",
+    PAYHIP_URL: "https://payhip.com/b/YYYYY",
+    SAMPLE_URL: "",
+    IMAGE: "",                                                // leave "" to use the built-in cover below
+    COVER_LINES: ["BEYOND", "LOGIC"], COVER_SUB: "TRADING",
+    COVERS: [
+      "The psychology behind impulsive entries, revenge trades and broken rules",
+      "Lessons from 7 years of hands-on market experience",
+      "Practical habits for discipline, patience and risk awareness"
+    ],
+    FOR: "Traders who understand the basics but struggle to follow their own plan."
+  }
+];
+/* ===================================================== */
+
+(function () {
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function visual(p){
+    if (p.IMAGE) return `<img class="poster" src="${esc(p.IMAGE)}" alt="${esc(p.TITLE)} eBook" loading="lazy">`;
+    const lines = (p.COVER_LINES || [p.TITLE]).map(esc).join('<br>');
+    return `<div class="cover-wrap"><div class="cover"><small>PRO FRESH</small><div class="t1 gold-text">${lines}</div><div class="rule"></div>${p.COVER_SUB ? `<div class="t2">${esc(p.COVER_SUB)}</div>` : ''}<small style="margin-top:14px">The eBook</small></div></div>`;
+  }
+
+  const shown = PRODUCTS.filter(p => p.SHOW);
+  const host = $('#products');
+  host.innerHTML = shown.map((p, i) => `
+    <article class="card product" ${i === 0 ? 'id="buy-card"' : ''}>
+      ${visual(p)}
+      <div class="card-body">
+        <span class="badge">${esc(p.BADGE)}</span>
+        <h2>${esc(p.TITLE)}</h2>
+        <p class="lead">${esc(p.LEAD)}</p>
+        <div class="price-row"><span class="price gold-text">${esc(p.PRICE)}</span><span class="price-note">one-time payment &middot; instant download</span></div>
+        <a class="btn btn-gold" ${i === 0 ? 'id="main-buy"' : ''} href="${esc(p.PAYHIP_URL)}" target="_blank" rel="noopener">Get the eBook</a>
+        ${p.SAMPLE_URL ? `<a class="btn btn-ghost" href="${esc(p.SAMPLE_URL)}" target="_blank" rel="noopener">Read a free sample</a>` : ''}
+        <p class="secure">Secure checkout by Payhip</p>
+        <div class="gbox"><h3>What it covers</h3><ul class="check">${p.COVERS.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+        <div class="gbox"><h3>Who it&rsquo;s for</h3><p style="font-size:14px;color:#d8cfbc;font-weight:300">${esc(p.FOR)}</p></div>
+      </div>
+    </article>`).join('');
+
+  // Video
+  if (CONFIG.VIDEO_ID) {
+    $('#video-iframe').src = 'https://www.youtube.com/embed/' + encodeURIComponent(CONFIG.VIDEO_ID) + '?rel=0&modestbranding=1';
+    $('#video-section').classList.remove('hidden');
+  }
+
+  // Contact + YouTube
+  if (CONFIG.YOUTUBE_URL) $('#yt-link').href = CONFIG.YOUTUBE_URL;
+  $('#year').textContent = new Date().getFullYear();
+
+  // Sticky bar (first product), shown once the main buy button has scrolled above the screen
+  const sticky = $('#sticky'), stickyBtn = $('#sticky-btn'), mainBtn = $('#main-buy');
+  if (shown.length && mainBtn) {
+    stickyBtn.href = shown[0].PAYHIP_URL;
+    stickyBtn.innerHTML = 'Get the eBook &middot; ' + esc(shown[0].PRICE);
+    const setSticky = on => { sticky.classList.toggle('show', on); sticky.setAttribute('aria-hidden', String(!on)); stickyBtn.tabIndex = on ? 0 : -1; };
+    const check = () => setSticky(mainBtn.getBoundingClientRect().bottom < 0);
+    window.addEventListener('scroll', check, {passive:true});
+    window.addEventListener('resize', check);
+    check();
+  } else {
+    sticky.classList.add('hidden');
+  }
+})();
+</script>
+</body>
+</html>
