@@ -55,23 +55,7 @@ body{font-family:'Sarabun',sans-serif;background:#050403 radial-gradient(ellipse
 .review-card{flex-shrink:0;width:220px;scroll-snap-align:start;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0905;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .review-card img{width:100%;height:auto;display:block}
 
-#course-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);z-index:100;opacity:0;pointer-events:none;transition:opacity .3s ease}
-#course-overlay.active{opacity:1;pointer-events:all}
-#course-sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:448px;max-height:90dvh;z-index:101;background:linear-gradient(180deg,#14100a 0%,#070604 100%);border-top:1px solid rgba(201,168,98,.5);border-radius:24px 24px 0 0;overflow-y:auto;transition:transform .42s cubic-bezier(.32,.72,0,1);overscroll-behavior:contain}
-#course-sheet.active{transform:translateX(-50%) translateY(0)}
-#course-sheet::-webkit-scrollbar{width:4px}
-#course-sheet::-webkit-scrollbar-thumb{background:rgba(201,168,98,.35);border-radius:2px}
-.sheet-handle{width:40px;height:4px;background:rgba(201,168,98,.35);border-radius:2px;margin:12px auto 0}
-.sheet-close{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px 16px 0;background:linear-gradient(180deg,#14100a 80%,transparent 100%);z-index:10}
-.sheet-close-btn{width:32px;height:32px;border-radius:50%;background:rgba(201,168,98,.12);border:1px solid rgba(201,168,98,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s ease;color:var(--gold-light)}
-.sheet-close-btn:hover{background:rgba(201,168,98,.25);transform:scale(1.1)}
-.course-card{background:linear-gradient(135deg,rgba(26,20,10,.9),rgba(12,9,5,.95));border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.gbox{background:rgba(0,0,0,.4);border:1px solid rgba(201,168,98,.22);border-radius:12px;padding:12px;margin-bottom:12px}
-.curriculum-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(201,168,98,.1)}
-.curriculum-row:last-child{border-bottom:none}
-.curriculum-num{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-dim));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#120d04;flex-shrink:0;margin-top:1px}
-.sheet-cta{display:block;width:100%;background:linear-gradient(135deg,#8a7038,#e9d8a8 50%,#c9a862);color:#120d04;font-weight:600;padding:12px 24px;border-radius:9999px;text-align:center;font-size:14px;box-shadow:0 4px 16px rgba(201,168,98,.25)}
-#course-scroll::-webkit-scrollbar,#review-scroll::-webkit-scrollbar{display:none}
+#review-scroll::-webkit-scrollbar{display:none}
 
 /* ===== E-BOOK (เพิ่มใหม่) ===== */
 .ebook-card{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#1a140a,#0a0805);border:1px solid rgba(201,168,98,.45);box-shadow:0 6px 24px rgba(201,168,98,.08)}
@@ -87,6 +71,25 @@ body{font-family:'Sarabun',sans-serif;background:#050403 radial-gradient(ellipse
 .ebook-body{padding:14px;display:flex;flex-direction:column;flex:1}
 #ebook-scroll::-webkit-scrollbar{display:none}
 .elegant-btn.btn-sm{padding:10px 12px;font-size:13px}
+/* ===== ปุ่มดูคอร์สทั้งหมด (แบบเด่น) ===== */
+@keyframes course-glow{0%,100%{box-shadow:0 0 0 3px rgba(201,168,98,.12),0 0 16px rgba(196,40,48,.35),0 8px 22px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(201,168,98,.2),0 0 34px rgba(224,55,62,.65),0 8px 22px rgba(0,0,0,.5)}}
+@keyframes course-shine{0%,55%{left:-70%}85%,100%{left:150%}}
+@keyframes course-arrow{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.course-hero{box-sizing:border-box;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;padding:18px 14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#5c0d14,#a81c25 55%,#6e1018);border:2px solid var(--gold-light);animation:course-glow 2.2s ease-in-out infinite;transition:transform .2s ease}
+.course-hero::before{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:course-shine 3.6s ease-in-out infinite}
+.course-hero:hover{transform:translateY(-2px)}
+.course-hero:active{transform:scale(.98)}
+.course-hero:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.course-hero-icon,.course-hero-arrow{flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#e9d8a8,#c9a862);color:#4a0a10}
+.course-hero-icon{width:44px;height:44px}
+.course-hero-icon svg{width:26px;height:26px}
+.course-hero-arrow{width:30px;height:30px;animation:course-arrow 1.4s ease-in-out infinite}
+.course-hero-arrow svg{width:18px;height:18px}
+.course-hero-text{flex:1;min-width:0;text-align:left}
+.course-hero-title{display:block;font-family:'Noto Serif Thai',serif;font-size:clamp(14px,4.6vw,19px);font-weight:700;line-height:1.4;white-space:nowrap}
+.course-hero-sub{display:block;font-size:13px;line-height:1.5;color:#f6e6bd}
+@media(max-width:350px){.course-hero-icon{display:none}}
+@media(prefers-reduced-motion:reduce){.course-hero,.course-hero::before,.course-hero-arrow{animation:none}}
 </style>
 </head>
 <body>
@@ -139,11 +142,13 @@ body{font-family:'Sarabun',sans-serif;background:#050403 radial-gradient(ellipse
   </div>
 
   <div class="mb-8">
-    <a href="https://thamragsillapanont-dot.github.io/ProFresh/PF/" target="_blank" class="elegant-btn btn-course cursor-pointer">
-      <span class="flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span class="text-sm tracking-wide">ดูรายละเอียดคอร์สทั้งหมด</span>
+    <a href="https://thamragsillapanont-dot.github.io/ProFresh/PF/" target="_blank" class="course-hero">
+      <span class="course-hero-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
+      <span class="course-hero-text">
+        <span class="course-hero-title">ดูรายละเอียดคอร์สทั้งหมด</span>
+        <span class="course-hero-sub">ดูเนื้อหาและราคาทุกคอร์สได้ที่นี่</span>
       </span>
+      <span class="course-hero-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg></span>
     </a>
   </div>
 
@@ -213,56 +218,6 @@ body{font-family:'Sarabun',sans-serif;background:#050403 radial-gradient(ellipse
 
   <div class="divider mb-6"></div>
 
-  <!-- COURSE SECTION -->
-  <div id="course-section" class="flex items-center justify-between mb-3 -mx-1 px-1">
-    <h2 class="sec-title">📚 คอร์สของเรา</h2>
-    <span class="text-xs" style="color:var(--muted)">เลื่อนดูได้ →</span>
-  </div>
-
-  <div class="relative -mx-4">
-    <div id="course-scroll" class="flex gap-3 overflow-x-auto px-4 pb-3 snap-x snap-mandatory" style="scrollbar-width:none;-ms-overflow-style:none;">
-      <div class="pcard snap-start" onclick="openCourseSheet(0)">
-        <img src="https://i.postimg.cc/ydGc1T9R/bth.png" alt="LEGEND" class="w-full h-52 object-cover object-top">
-        <div class="p-3">
-          <p class="gold text-xs font-bold leading-tight mb-1">GO TO THE MOON</p>
-          <p class="text-xs leading-tight" style="color:var(--muted)">LEGEND TRADER</p>
-          <div class="pcard-btn">ดูรายละเอียด</div>
-        </div>
-      </div>
-      <div class="pcard snap-start" onclick="openCourseSheet(1)">
-        <img src="https://i.postimg.cc/6phH9Dp1/bth-(1).png" alt="DS" class="w-full h-52 object-cover object-top">
-        <div class="p-3">
-          <p class="gold text-xs font-bold leading-tight mb-1">DEMAND LINE</p>
-          <p class="text-xs leading-tight" style="color:var(--muted)">& SUPPLY LINE</p>
-          <div class="pcard-btn">ดูรายละเอียด</div>
-        </div>
-      </div>
-      <div class="pcard snap-start" onclick="openCourseSheet(2)">
-        <img src="https://i.postimg.cc/cLWsrBXk/1on1.png" alt="Private Class 1-on-1" class="w-full h-52 object-cover object-top">
-        <div class="p-3">
-          <p class="gold text-xs font-bold leading-tight mb-1">คลาส 1 on 1</p>
-          <p class="text-xs leading-tight" style="color:var(--muted)">สอนสดตัวต่อตัว</p>
-          <div class="pcard-btn">ดูรายละเอียด</div>
-        </div>
-      </div>
-      <div class="pcard soon snap-start">
-        <div class="w-full h-52 flex flex-col items-center justify-center gap-2" style="background:linear-gradient(135deg,#1a140a,#080604)">
-          <span class="text-4xl">🌱</span>
-          <span class="gold text-xs font-bold tracking-widest uppercase">Coming Soon</span>
-        </div>
-        <div class="p-3">
-          <p class="gold text-xs font-bold leading-tight mb-1">คอร์สมือใหม่</p>
-          <p class="text-xs leading-tight" style="color:#6b6457">เร็วๆ นี้</p>
-          <div class="pcard-btn">เร็วๆ นี้</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="flex justify-center gap-1.5 mt-3 mb-8" id="scroll-dots">
-    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-  </div>
-
   <!-- VIDEO SECTION -->
   <div class="mb-3 -mx-1 px-1">
     <h2 class="sec-title">🎬 วิดีโอแนะนำ</h2>
@@ -298,119 +253,8 @@ body{font-family:'Sarabun',sans-serif;background:#050403 radial-gradient(ellipse
   <div class="text-center mt-2 text-xs" style="color:#6b6457">© 2024 PRO FRESH. All rights reserved</div>
 </div>
 
-<div id="course-overlay" onclick="closeCourseSheet()"></div>
-
-<div id="course-sheet">
-  <div class="sheet-handle"></div>
-  <div class="sheet-close">
-    <button class="sheet-close-btn" onclick="closeCourseSheet()" aria-label="ปิด">
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
-  </div>
-  <div class="px-4 pb-10" id="sheet-content"></div>
-</div>
-
 <script>
 if (window.location.hash) { history.replaceState(null, null, window.location.pathname); window.scrollTo(0, 0); }
-
-const courses = [
-  {
-    img: 'https://i.postimg.cc/ydGc1T9R/bth.png',
-    title: '🚀 GO TO THE MOON THE LEGEND TRADER',
-    sub: 'ครบ จบ ทางลัดสู่มือโปร',
-    subNote: 'แล้วการเทรดจะเป็นเรื่องง่ายสำหรับคุณ',
-    who: 'สำหรับคนที่อยาก <b class="gold">"เข้าใจตลาดทั้งระบบ"</b> ไม่เทรดมั่ว อ่านโครงสร้างแก่นตลาดออก หยุดปัญหา <b class="gold">"กราฟหลอก"</b>',
-    lessonCount: 9,
-    curriculum: [
-      { num:'1', text:'MULTIVERSE', note:'จบการโดนกราฟหลอก' },
-      { num:'2', text:'Demand and Supply Line', note:'จุดเข้าคมๆ มีสถิติรองรับจริง' },
-      { num:'3', text:'จุดเปลี่ยนเทรนด์', note:'เจาะลึกการกลับหน้าเล่นฉับพลัน' },
-      { num:'4', text:'Market Structure', note:'เจาะลึกแท่งเทียนแบบที่ไม่ใช่ตำราทั่วไปออนไลน์' },
-      { num:'5', text:'Logic & Psychology', note:'วิธีคิดที่ทำให้เชื่อในแผน 100% และชนะอย่างยั่งยืน' },
-      { num:'6', text:'Money Management', note:'' },
-      { num:'7', text:'Risk Management', note:'เข้าใจสิ่งนี้ป้องกันการล้างพอร์ต' },
-      { num:'8', text:'Risk Reward Ratio', note:'' },
-      { num:'9', text:'ความลับ Sideway', note:'เมื่อ Sideway แล้วไปทางไหน มีคำตอบ' },
-    ],
-    extra: 'มีการอัพเดทเนื้อหาตลอดชีพ และในคลาสหากมีข้อสงสัยในส่วนไหน สอบถามได้ทันที ProFresh จะอธิบายให้ครับ 😊'
-  },
-  {
-    img: 'https://i.postimg.cc/6phH9Dp1/bth-(1).png',
-    title: '📊 DEMAND LINE & SUPPLY LINE',
-    sub: 'จุดเข้าจากพฤติกรรมราคา',
-    subNote: 'จุดเข้ามีสถิติรองรับจริง',
-    who: 'สำหรับคนที่เข้าเทรดแล้ว <b class="gold">"ลังเลทุกครั้ง"</b> ไม่รู้ว่าควรเข้าจุดไหน อยากได้จุดเข้าแบบมีเหตุผล ทำซ้ำได้ <b class="gold">"ไม่เดากราฟ"</b>',
-    lessonCount: null, curriculum: null, extra: null
-  },
-  {
-    img: 'https://i.postimg.cc/cLWsrBXk/1on1.png',
-    title: '🎯 Private Class (1-on-1)',
-    sub: 'คลาสสอนสดเทรนตัวต่อตัวโดย Pro Fresh',
-    subNote: 'ไม่ขายฝัน เน้นให้อยู่ในตลาดได้จริง',
-    who: 'เน้นจัดระบบความคิด การอ่านกราฟ และการคุม Risk ไม่ว่าจะเริ่มจาก 0 หรือเทรดแล้วยังหลงทาง <b class="gold">Private Class</b> จะช่วยให้คุณเห็นโครงสร้างและวิธีคิดที่ชัดขึ้น',
-    lessonCount: null, curriculum: null,
-    extra: 'จัดรูปแบบการสอนให้เป็นรายบุคคล ลดการลองผิดลองถูกด้วยตัวเอง 💯 Pro Fresh ยินดีดูแลและนัดเวลาเรียนให้เป็นรายบุคคลครับ 😊🙏'
-  }
-];
-
-function buildCurriculum(curriculum, lessonCount) {
-  if (!curriculum) return '';
-  const rows = curriculum.map(c => `
-    <div class="curriculum-row">
-      <div class="curriculum-num">${c.num}</div>
-      <div>
-        <p class="text-xs font-semibold leading-tight" style="color:var(--cream)">${c.text}</p>
-        ${c.note ? `<p class="text-xs mt-0.5" style="color:var(--muted)">${c.note}</p>` : ''}
-      </div>
-    </div>`).join('');
-  return `<div class="gbox"><p class="text-xs gold font-bold mb-2">📋 ${lessonCount} บทเรียนครอบคลุม 🚀</p>${rows}</div>`;
-}
-
-function openCourseSheet(index) {
-  const c = courses[index];
-  document.getElementById('sheet-content').innerHTML = `
-    <h2 class="serif text-xl font-bold text-center mb-4 gold-text">${c.title}</h2>
-    <div class="course-card mb-4">
-      <img src="${c.img}" alt="${c.title}" class="w-full h-auto object-cover">
-      <div class="p-4">
-        <p class="font-semibold text-sm mb-3" style="color:var(--gold-light)">${c.sub}<br><span class="text-xs" style="color:var(--muted)">(${c.subNote})</span></p>
-        <div class="gbox">
-          <p class="text-xs gold font-semibold mb-1">✨ เหมาะกับใคร</p>
-          <p class="text-xs leading-relaxed" style="color:#d8cfbc">${c.who}</p>
-        </div>
-        ${buildCurriculum(c.curriculum, c.lessonCount)}
-        ${c.extra ? `<div class="gbox" style="background:rgba(201,168,98,.07)"><p class="text-xs leading-relaxed" style="color:var(--gold-light)">⭐ ${c.extra}</p></div>` : ''}
-        <a href="https://lin.ee/AnwMO9t" target="_blank" class="sheet-cta">สอบถามรายละเอียดเพิ่มเติม</a>
-      </div>
-    </div>`;
-  document.getElementById('course-overlay').classList.add('active');
-  document.getElementById('course-sheet').classList.add('active');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('course-sheet').scrollTop = 0;
-}
-
-function closeCourseSheet() {
-  document.getElementById('course-overlay').classList.remove('active');
-  document.getElementById('course-sheet').classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCourseSheet(); });
-
-let startY = 0;
-const sheet = document.getElementById('course-sheet');
-sheet.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
-sheet.addEventListener('touchend', e => {
-  if (e.changedTouches[0].clientY - startY > 80 && sheet.scrollTop === 0) closeCourseSheet();
-}, { passive: true });
-
-const scroller = document.getElementById('course-scroll');
-const dots = document.querySelectorAll('#scroll-dots .dot');
-scroller.addEventListener('scroll', () => {
-  const cardW = scroller.firstElementChild.offsetWidth + 12;
-  const idx = Math.round(scroller.scrollLeft / cardW);
-  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-});
 
 const ebookScroller = document.getElementById('ebook-scroll');
 const ebookDots = document.querySelectorAll('#ebook-dots .dot');
